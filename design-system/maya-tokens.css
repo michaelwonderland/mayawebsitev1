@@ -1,0 +1,193 @@
+/* ============================================================
+   Maya Insights — Design Tokens
+   Extracted from mayainsights.com (Restly/WordPress + Bootstrap)
+   Single source of truth for the brand. Reference these vars;
+   do not hardcode hex values in components.
+   ============================================================ */
+
+:root {
+  /* ---------- Brand ---------- */
+  --maya-green:        #739570; /* PRIMARY brand color — CTAs, accents, .bg-green panels */
+  --maya-green-600:    #5f7d5c; /* hover / pressed */
+  --maya-green-700:    #4d6749; /* deep, on-green dividers */
+  --maya-green-tint:   #eef2ed; /* light green wash surface */
+  --maya-green-glow:   rgba(115, 149, 112, .61); /* signature button shadow */
+
+  /* ---------- Ink / text ---------- */
+  --maya-heading:      #1d2c38; /* h1–h6 (dark slate-navy) */
+  --maya-ink:          #121212; /* near-black body alt */
+  --maya-body:         #454545; /* default paragraph */
+  --maya-muted:        #6c757d; /* secondary / helper text */
+  --maya-on-green:     #ffffff; /* text on green surfaces */
+
+  /* ---------- Surfaces ---------- */
+  --maya-canvas:       #ffffff; /* page background */
+  --maya-surface:      #f6f8f6; /* soft grey-green alt section */
+  --maya-surface-2:    #eff2f6; /* cool panel / table header */
+  --maya-border:       #e7e7e8; /* hairline borders */
+  --maya-border-strong:#d7d7d7; /* stronger dividers */
+
+  /* ---------- Typography ---------- */
+  --maya-font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto,
+                    'Helvetica Neue', Arial, sans-serif;
+  --maya-font-accent: 'Nunito', var(--maya-font-sans); /* loaded 700, sparing use */
+
+  --maya-weight-regular: 400;
+  --maya-weight-medium:  500;
+  --maya-weight-semibold:600;
+  --maya-weight-bold:    700;
+  --maya-weight-black:   900;
+
+  /* Type scale — size / line-height pairs (desktop) */
+  --maya-fs-display: 48px;  --maya-lh-display: 58px;  /* hero / h1 */
+  --maya-fs-h1:      48px;  --maya-lh-h1:      58px;
+  --maya-fs-h2:      36px;  --maya-lh-h2:      46px;
+  --maya-fs-h3:      32px;  --maya-lh-h3:      40px;
+  --maya-fs-h4:      28px;  --maya-lh-h4:      37px;
+  --maya-fs-h5:      20px;  --maya-lh-h5:      28px;
+  --maya-fs-body:    16px;  --maya-lh-body:    28px;
+  --maya-fs-sm:      14px;  --maya-lh-sm:      22px;
+  --maya-fs-xs:      13px;  --maya-lh-xs:      20px;
+  --maya-eyebrow-tracking: 1.53px; /* uppercase labels */
+
+  /* ---------- Radius ---------- */
+  --maya-radius-sm:   3px;     /* outline buttons, chips */
+  --maya-radius:      5px;     /* primary buttons */
+  --maya-radius-card: 12px;    /* cards / framed panels */
+  --maya-radius-pill: 9999px;  /* badges, avatars */
+
+  /* ---------- Spacing & layout ---------- */
+  --maya-container: 1200px;
+  --maya-gutter:    1.5rem;   /* 24px Bootstrap gutter */
+  --maya-section-y: 96px;     /* vertical section rhythm */
+  --maya-section-y-sm: 64px;
+  --maya-space-1: .25rem;
+  --maya-space-2: .5rem;
+  --maya-space-3: .75rem;
+  --maya-space-4: 1rem;
+  --maya-space-5: 1.5rem;
+  --maya-space-6: 2.25rem;
+  --maya-space-7: 3.38rem;
+  --maya-space-8: 5.06rem;
+
+  /* ---------- Elevation ---------- */
+  --maya-shadow-sm:    0 1px 2px rgba(29, 44, 56, .06);
+  --maya-shadow-card:  0 1px 3px rgba(29, 44, 56, .08), 0 12px 32px -12px rgba(29, 44, 56, .16);
+  --maya-shadow-lg:    0 24px 60px -20px rgba(29, 44, 56, .26);
+  --maya-shadow-green: 0 4px 23px -9px var(--maya-green-glow);
+
+  /* ---------- Motion ---------- */
+  --maya-ease: cubic-bezier(.2, .7, .2, 1);
+  --maya-dur-fast: .1s;
+  --maya-dur: .22s;
+}
+
+/* ============================================================
+   Base element styling derived from the tokens
+   ============================================================ */
+
+body {
+  font-family: var(--maya-font-sans);
+  font-size: var(--maya-fs-body);
+  line-height: var(--maya-lh-body);
+  font-weight: var(--maya-weight-regular);
+  color: var(--maya-body);
+  background: var(--maya-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--maya-font-sans);
+  color: var(--maya-heading);
+  margin: 0 0 15px;
+  text-wrap: balance;
+}
+h1 { font-size: var(--maya-fs-h1); line-height: var(--maya-lh-h1); font-weight: var(--maya-weight-bold); }
+h2 { font-size: var(--maya-fs-h2); line-height: var(--maya-lh-h2); font-weight: var(--maya-weight-semibold); }
+h3 { font-size: var(--maya-fs-h3); line-height: var(--maya-lh-h3); font-weight: var(--maya-weight-semibold); }
+h4 { font-size: var(--maya-fs-h4); line-height: var(--maya-lh-h4); font-weight: var(--maya-weight-bold); }
+
+a { color: var(--maya-green); text-decoration: none; }
+a:hover { color: var(--maya-green-600); }
+
+/* ============================================================
+   Component primitives
+   ============================================================ */
+
+/* Primary button — .theme-btns equivalent */
+.maya-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: var(--maya-green);
+  color: var(--maya-on-green);
+  font-weight: var(--maya-weight-semibold);
+  font-size: var(--maya-fs-body);
+  line-height: 1;
+  padding: 18px 28px;
+  border: none;
+  border-radius: var(--maya-radius);
+  cursor: pointer;
+  transition: opacity var(--maya-dur-fast) var(--maya-ease),
+              transform var(--maya-dur-fast) var(--maya-ease);
+}
+.maya-btn:hover { color: var(--maya-on-green); opacity: .9; }
+
+/* Outline button — .theme-btn-login equivalent */
+.maya-btn--outline {
+  background: transparent;
+  color: var(--maya-green);
+  border: 2px solid var(--maya-green);
+  border-radius: var(--maya-radius-sm);
+  box-shadow: var(--maya-shadow-green);
+  font-size: var(--maya-fs-sm);
+  font-weight: var(--maya-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--maya-eyebrow-tracking);
+  padding: 12px 22px;
+}
+.maya-btn--outline:hover { color: var(--maya-green-600); border-color: var(--maya-green-600); opacity: 1; }
+
+/* Plain text button with chevron */
+.maya-btn--plain {
+  background: transparent;
+  color: var(--maya-ink);
+  font-weight: var(--maya-weight-semibold);
+  padding: 0;
+}
+
+/* Full-bleed green section — .bg-green equivalent */
+.maya-bg-green { background: var(--maya-green); }
+.maya-bg-green, .maya-bg-green * { color: var(--maya-on-green); }
+.maya-bg-green .maya-card { background: var(--maya-canvas); }
+.maya-bg-green .maya-card, .maya-bg-green .maya-card * { color: var(--maya-body); }
+
+/* Card / framed panel */
+.maya-card {
+  background: var(--maya-canvas);
+  border: 1px solid var(--maya-border);
+  border-radius: var(--maya-radius-card);
+  padding: 24px;
+  box-shadow: var(--maya-shadow-card);
+}
+
+/* Eyebrow / kicker label */
+.maya-eyebrow {
+  display: inline-block;
+  font-size: var(--maya-fs-sm);
+  font-weight: var(--maya-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--maya-eyebrow-tracking);
+  color: var(--maya-green);
+}
+
+/* Accent helpers */
+.maya-text-accent { color: var(--maya-green); }
+.maya-pill {
+  display: inline-flex; align-items: center; gap: .4rem;
+  border-radius: var(--maya-radius-pill);
+  border: 1px solid var(--maya-border);
+  padding: 6px 14px;
+  font-size: var(--maya-fs-sm);
+  background: var(--maya-canvas);
+}

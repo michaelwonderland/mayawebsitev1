@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maya Insights — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="maya-tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 24px; }
+  header.sg { border-bottom: 1px solid var(--maya-border); }
+  header.sg .wrap { padding-bottom: 40px; }
+  .lede { max-width: 56ch; color: var(--maya-muted); }
+  section.sg { padding: 56px 0; border-bottom: 1px solid var(--maya-border); }
+  section.sg:last-child { border-bottom: none; }
+  .sg-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.53px; color: var(--maya-green); margin: 0 0 8px; }
+  h2.sg { margin-top: 0; }
+  .grid { display: grid; gap: 16px; }
+  .swatches { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .swatch { border: 1px solid var(--maya-border); border-radius: 12px; overflow: hidden; }
+  .swatch .chip { height: 84px; }
+  .swatch .meta { padding: 12px 14px; font-size: 13px; }
+  .swatch .meta b { display: block; color: var(--maya-heading); font-size: 14px; margin-bottom: 2px; }
+  .swatch .meta code { color: var(--maya-muted); font-family: ui-monospace, Menlo, monospace; }
+  .type-row { display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px dashed var(--maya-border); flex-wrap: wrap; }
+  .type-row .spec { color: var(--maya-muted); font-size: 13px; font-family: ui-monospace, Menlo, monospace; min-width: 150px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .cards3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .radii { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .radii .box { height: 90px; background: var(--maya-green-tint); border: 1px solid var(--maya-green); display: flex; align-items: center; justify-content: center; color: var(--maya-green-700); font-size: 13px; font-weight: 600; }
+  .shadowbox { background: #fff; height: 90px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--maya-muted); }
+  .icon { width: 26px; height: 26px; stroke: var(--maya-green); fill: none; stroke-width: 1.6; }
+</style>
+</head>
+<body>
+
+<header class="sg">
+  <div class="wrap">
+    <p class="sg-label">Design System · extracted from mayainsights.com</p>
+    <h1>Maya Insights</h1>
+    <p class="lede">A clean, single-accent marketing-intelligence brand. One calming sage green
+      against dark slate headings and warm-grey body, set entirely in Poppins. Below are the
+      live tokens — every value traces back to the production site.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- COLOR -->
+  <section class="sg">
+    <p class="sg-label">Color</p>
+    <h2 class="sg">Brand &amp; ink</h2>
+    <div class="grid swatches">
+      <div class="swatch"><div class="chip" style="background:#739570"></div><div class="meta"><b>Brand Green</b><code>#739570</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#5f7d5c"></div><div class="meta"><b>Green 600 (hover)</b><code>#5f7d5c</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#eef2ed"></div><div class="meta"><b>Green Tint</b><code>#eef2ed</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#1d2c38"></div><div class="meta"><b>Heading</b><code>#1d2c38</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#454545"></div><div class="meta"><b>Body</b><code>#454545</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#6c757d"></div><div class="meta"><b>Muted</b><code>#6c757d</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#f6f8f6;border-bottom:1px solid #e7e7e8"></div><div class="meta"><b>Surface</b><code>#f6f8f6</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#eff2f6;border-bottom:1px solid #e7e7e8"></div><div class="meta"><b>Surface 2</b><code>#eff2f6</code></div></div>
+    </div>
+  </section>
+
+  <!-- TYPE -->
+  <section class="sg">
+    <p class="sg-label">Typography · Poppins</p>
+    <h2 class="sg">Type scale</h2>
+    <div class="type-row"><span class="spec">H1 · 48/58 · 700</span><span style="font-size:48px;line-height:1;font-weight:700;color:var(--maya-heading)">Marketing reporting</span></div>
+    <div class="type-row"><span class="spec">H2 · 36/46 · 600</span><span style="font-size:36px;line-height:1;font-weight:600;color:var(--maya-heading)">Beyond dashboards</span></div>
+    <div class="type-row"><span class="spec">H3 · 32/40 · 600</span><span style="font-size:32px;line-height:1;font-weight:600;color:var(--maya-heading)">Unify your data</span></div>
+    <div class="type-row"><span class="spec">H4 · 28/37 · 700</span><span style="font-size:28px;line-height:1;font-weight:700;color:var(--maya-heading)">Getting started is simple</span></div>
+    <div class="type-row"><span class="spec">Body · 16/28 · 400</span><span style="font-size:16px;color:var(--maya-body)">Understand how marketing actually performs.</span></div>
+    <div class="type-row"><span class="spec">Eyebrow · 14 · 700 · 1.53px</span><span class="maya-eyebrow">Trusted by marketing teams</span></div>
+  </section>
+
+  <!-- BUTTONS -->
+  <section class="sg">
+    <p class="sg-label">Components</p>
+    <h2 class="sg">Buttons</h2>
+    <div class="row">
+      <button class="maya-btn">Book a demo</button>
+      <button class="maya-btn--outline maya-btn" style="background:transparent">Log in</button>
+      <button class="maya-btn maya-btn--plain">See how it works →</button>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section class="sg">
+    <p class="sg-label">Components</p>
+    <h2 class="sg">Cards &amp; green panel</h2>
+    <div class="grid cards3">
+      <div class="maya-card">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-6"/></svg>
+        <h4 style="font-size:20px;margin:12px 0 6px">Unified data</h4>
+        <p style="margin:0;font-size:15px">45+ marketing sources, cleaned and blended in one place.</p>
+      </div>
+      <div class="maya-card">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h4 style="font-size:20px;margin:12px 0 6px">Answers in seconds</h4>
+        <p style="margin:0;font-size:15px">Ask in plain English; get a real answer, not a chart.</p>
+      </div>
+      <div class="maya-bg-green maya-card" style="border:none">
+        <h4 style="font-size:20px;margin:0 0 6px">Signature green panel</h4>
+        <p style="margin:0 0 14px;font-size:15px">Full-bleed brand band with inverted text.</p>
+        <div class="maya-card" style="box-shadow:none;padding:14px">Inner cards flip to white.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RADIUS + SHADOW -->
+  <section class="sg">
+    <p class="sg-label">Foundations</p>
+    <h2 class="sg">Radius &amp; elevation</h2>
+    <div class="grid radii" style="margin-bottom:28px">
+      <div class="box" style="border-radius:3px">3px chips</div>
+      <div class="box" style="border-radius:5px">5px buttons</div>
+      <div class="box" style="border-radius:12px">12px cards</div>
+      <div class="box" style="border-radius:9999px">pill</div>
+    </div>
+    <div class="grid cards3">
+      <div class="shadowbox" style="box-shadow:var(--maya-shadow-sm)">shadow-sm</div>
+      <div class="shadowbox" style="box-shadow:var(--maya-shadow-card)">shadow-card</div>
+      <div class="shadowbox" style="box-shadow:var(--maya-shadow-green)">shadow-green</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

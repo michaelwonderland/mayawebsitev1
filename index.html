@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maya MCP — Ask why ROAS dropped. Get the answer in seconds, inside Claude.</title>
+<meta name="description" content="Maya MCP connects your live marketing data to Claude, ChatGPT and any AI agent — so you get answers you can trust, not dashboards you have to dig through.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#739570; --green-600:#5f7d5c; --green-700:#4d6749; --green-tint:#eef2ed;
+  --green-glow:rgba(115,149,112,.61);
+  --heading:#1d2c38; --ink:#121212; --body:#454545; --muted:#6c757d; --on-green:#fff;
+  --canvas:#fff; --surface:#f6f8f6; --surface-2:#eff2f6; --border:#e7e7e8; --border-strong:#d7d7d7;
+  --font:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --radius:5px; --radius-sm:3px; --radius-card:12px; --pill:9999px;
+  --container:1180px; --gutter:24px;
+  --shadow-sm:0 1px 2px rgba(29,44,56,.06);
+  --shadow-card:0 1px 3px rgba(29,44,56,.08),0 12px 32px -12px rgba(29,44,56,.16);
+  --shadow-lg:0 30px 70px -24px rgba(29,44,56,.30);
+  --shadow-green:0 4px 23px -9px var(--green-glow);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:28px;color:var(--body);background:var(--canvas);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:var(--font);color:var(--heading);margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.1;font-weight:700;letter-spacing:-.5px}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.18;font-weight:600;letter-spacing:-.3px}
+h3{font-size:clamp(22px,2.4vw,28px);line-height:1.25;font-weight:600}
+p{margin:0}
+a{color:var(--green);text-decoration:none;transition:color .15s var(--ease)}
+a:hover{color:var(--green-600)}
+img,svg{display:block;max-width:100%}
+.container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.section{padding:clamp(64px,9vw,104px) 0}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1.53px;color:var(--green);margin-bottom:14px}
+.lede{font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--body)}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.maxw{max-width:680px;margin-left:auto;margin-right:auto}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font);font-size:16px;font-weight:600;line-height:1;cursor:pointer;border:none;border-radius:var(--radius);padding:18px 28px;transition:opacity .12s var(--ease),transform .12s var(--ease),background .15s var(--ease)}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{color:#fff;background:var(--green-600);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--green);border:2px solid var(--green);border-radius:var(--radius-sm);box-shadow:var(--shadow-green);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1.53px;padding:13px 22px}
+.btn-ghost:hover{color:var(--green-600);border-color:var(--green-600)}
+.btn-on-green{background:#fff;color:var(--heading)}
+.btn-on-green:hover{color:var(--heading);background:#f0f0f0}
+.btn-plain{background:none;color:var(--ink);font-weight:600;padding:0;border:none;cursor:pointer}
+.btn-plain.green{color:var(--green)}
+.link-arrow{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.link-arrow svg{width:16px;height:16px;transition:transform .15s var(--ease)}
+.link-arrow:hover svg{transform:translateX(4px)}
+
+/* Cards */
+.card{background:var(--canvas);border:1px solid var(--border);border-radius:var(--radius-card);padding:28px}
+.card-soft{box-shadow:var(--shadow-card)}
+.pill{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--border);border-radius:var(--pill);padding:7px 15px;font-size:14px;background:#fff;color:var(--body)}
+.icon{width:24px;height:24px;stroke:var(--green);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon-chip{width:48px;height:48px;border-radius:12px;background:var(--green-tint);display:flex;align-items:center;justify-content:center;flex:none}
+
+/* Green band */
+.bg-green{background:var(--green);color:var(--on-green)}
+.bg-green h1,.bg-green h2,.bg-green h3,.bg-green h4{color:#fff}
+.bg-surface{background:var(--surface)}
+
+/* ---------- TOP BAR ---------- */
+.announce{background:var(--heading);color:#fff;text-align:center;font-size:13.5px;padding:9px 16px}
+.announce a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(150%) blur(10px);border-bottom:1px solid var(--border)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;color:var(--heading);letter-spacing:-.3px}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px;font-family:'Nunito',var(--font)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--heading);font-size:15px;font-weight:500}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.nav-cta .login{color:var(--heading);font-weight:600;font-size:15px}
+.btn-sm{padding:11px 20px;font-size:14px}
+.hamb{display:none;background:none;border:none;cursor:pointer}
+@media(max-width:940px){.nav-links{display:none}.hamb{display:block}}
+
+/* ---------- HERO ---------- */
+.hero{padding:clamp(48px,6vw,84px) 0 clamp(56px,7vw,90px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{margin-bottom:20px}
+.hero h1 .accent{color:var(--green)}
+.hero .vs{margin:24px 0 30px;border-left:3px solid var(--green-tint);padding-left:18px;max-width:520px}
+.hero .vs b{color:var(--heading)}
+.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hero-note{margin-top:16px;font-size:13.5px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.hero-note span{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+
+/* Chat panel (code-native product visual) */
+.chat{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden}
+.chat-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--border);background:var(--surface)}
+.dot{width:11px;height:11px;border-radius:50%}
+.chat-bar .tag{margin-left:auto;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.chat-body{padding:20px;display:flex;flex-direction:column;gap:16px}
+.msg{max-width:90%}
+.msg .who{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.msg.user .bubble{background:var(--green-tint);border:1px solid #dbe6d9;color:var(--heading)}
+.msg.ai{align-self:flex-start;max-width:100%}
+.bubble{border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.5}
+.msg.ai .bubble{background:#fff;border:1px solid var(--border)}
+.ai-row{display:flex;gap:12px}
+.ai-av{width:30px;height:30px;border-radius:8px;background:var(--heading);color:#fff;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.metric-strip{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.metric{flex:1;min-width:120px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--surface)}
+.metric .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.metric .v{font-size:19px;font-weight:700;color:var(--heading);display:flex;align-items:center;gap:6px}
+.metric .v.down{color:#c0392b}
+.metric .v.up{color:var(--green-600)}
+.chat-input{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:var(--pill);padding:10px 10px 10px 16px;margin:4px 20px 20px;color:var(--muted);font-size:14px}
+.chat-input .send{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+
+/* ---------- LOGOS ---------- */
+.logos h4{text-align:center;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.2px;margin-bottom:26px}
+.logo-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 28px;align-items:center;opacity:.78}
+.logo-row .lg{height:30px;display:flex;align-items:center;justify-content:center;color:var(--heading);font-weight:700;font-size:17px;letter-spacing:.3px}
+@media(max-width:760px){.logo-row{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- PROBLEM ---------- */
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:860px){.cols-3{grid-template-columns:1fr}}
+.problem .card .tag{font-size:13px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.problem .card h3{font-size:21px;margin-bottom:10px}
+
+/* ---------- SOLUTION FLOW ---------- */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;align-items:stretch;margin-top:44px}
+.flow .node{background:#fff;border:1px solid var(--border);border-radius:var(--radius-card);padding:22px;box-shadow:var(--shadow-sm)}
+.flow .node h4{font-size:17px;margin-bottom:12px}
+.flow .chips{display:flex;flex-wrap:wrap;gap:7px}
+.flow .chips .pill{font-size:13px;padding:5px 11px}
+.flow .arrow{display:flex;align-items:center;justify-content:center;color:var(--green)}
+.flow .node.center-node{background:var(--green);border-color:var(--green)}
+.flow .node.center-node h4,.flow .node.center-node li{color:#fff}
+.flow .node.center-node ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+@media(max-width:900px){.flow{grid-template-columns:1fr;gap:12px}.flow .arrow{transform:rotate(90deg)}}
+
+/* ---------- INTEGRATIONS ---------- */
+.integ{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:860px){.integ{grid-template-columns:1fr}}
+.integ .card{display:flex;flex-direction:column}
+.integ .badge{display:inline-flex;align-items:center;gap:9px;font-weight:700;color:var(--heading);font-size:18px;margin-bottom:14px}
+.integ .glyph{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;flex:none;font-size:15px}
+.integ p{font-size:15px;line-height:1.6;flex:1;margin-bottom:18px}
+
+/* ---------- SPLIT FEATURE (use-case / reports / alerts) ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split.rev .copy{order:2}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:36px}.split.rev .copy{order:0}}
+.checklist{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--body)}
+.checklist .tick{width:24px;height:24px;border-radius:50%;background:var(--green-tint);display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.checklist .tick svg{width:13px;height:13px;stroke:var(--green-700);stroke-width:2.4;fill:none}
+
+/* report card visual */
+.report{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden}
+.report .head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.report .head .logo{width:34px;height:34px;border-radius:8px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:'Nunito',var(--font)}
+.report .head .t b{display:block;color:var(--heading);font-size:15px}
+.report .head .t span{font-size:12.5px;color:var(--muted)}
+.report .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.report .cell{background:#fff;padding:18px 20px}
+.report .cell .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.report .cell .v{font-size:24px;font-weight:700;color:var(--heading)}
+.report .cell .v small{font-size:13px;font-weight:600}
+.up{color:var(--green-600)}.down{color:#c0392b}
+.bars{display:flex;align-items:flex-end;gap:8px;height:70px;padding:18px 20px}
+.bars i{flex:1;background:var(--green-tint);border-radius:4px 4px 0 0;display:block}
+.bars i.hl{background:var(--green)}
+
+/* alert / workflow visual */
+.flowcard{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);padding:22px;display:flex;flex-direction:column;gap:14px}
+.alert{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.alert .ic{width:34px;height:34px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center}
+.alert.warn .ic{background:#fdeceb}.alert.warn .ic svg{stroke:#c0392b}
+.alert.stock .ic{background:#fff7e6}.alert.stock .ic svg{stroke:#b8860b}
+.alert.win .ic{background:var(--green-tint)}.alert.win .ic svg{stroke:var(--green-700)}
+.alert b{color:var(--heading);font-size:14.5px}
+.alert p{font-size:13px;color:var(--muted);margin-top:2px}
+.alert .ic svg{width:18px;height:18px;fill:none;stroke-width:1.8}
+.route{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.route .pill{font-size:13px}
+
+/* ---------- FEATURES GRID ---------- */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media(max-width:760px){.feat{grid-template-columns:1fr}}
+.feat .card{display:flex;gap:18px;align-items:flex-start}
+.feat h3{font-size:20px;margin-bottom:8px}
+.feat p{font-size:15px}
+
+/* ---------- PROMPT LIBRARY ---------- */
+.prompts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:980px){.prompts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.prompts{grid-template-columns:1fr}}
+.prompt{background:#fff;border:1px solid var(--border);border-radius:var(--radius-card);padding:20px;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.prompt:hover{transform:translateY(-3px);box-shadow:var(--shadow-card)}
+.prompt .ic{width:40px;height:40px;border-radius:10px;background:var(--green-tint);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.prompt h4{font-size:16.5px;margin-bottom:6px}
+.prompt p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.prompt .by{margin-top:14px;font-size:12px;color:var(--muted)}
+
+/* ---------- TESTIMONIALS ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:860px){.quotes{grid-template-columns:1fr}}
+.quote{background:#fff;border:1px solid var(--border);border-radius:var(--radius-card);padding:28px;box-shadow:var(--shadow-sm)}
+.quote .stars{color:var(--green);letter-spacing:2px;font-size:15px;margin-bottom:14px}
+.quote blockquote{margin:0 0 18px;font-size:16.5px;line-height:1.6;color:var(--heading)}
+.quote .who{display:flex;align-items:center;gap:12px}
+.quote .av{width:42px;height:42px;border-radius:50%;background:var(--green-tint);color:var(--green-700);display:flex;align-items:center;justify-content:center;font-weight:700}
+.quote .who b{color:var(--heading);font-size:14.5px;display:block}
+.quote .who span{font-size:13px;color:var(--muted)}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--border);padding:6px 0}
+.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;color:var(--heading);font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid var(--green);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .2s var(--ease)}
+.faq details[open] summary .pm{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--body);font-size:15.5px;line-height:1.65;max-width:90%}
+
+/* ---------- FINAL CTA ---------- */
+.final{text-align:center}
+.final h2{color:#fff;margin-bottom:14px}
+.final p{color:rgba(255,255,255,.9);font-size:18px;margin-bottom:30px}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--heading);color:#c7d0d6;padding:64px 0 32px;font-size:14.5px}
+footer a{color:#c7d0d6}
+footer a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+footer .brand{color:#fff;margin-bottom:14px}
+footer .brand .mark{background:var(--green)}
+footer h5{color:#fff;font-size:14px;font-weight:600;margin-bottom:14px;letter-spacing:.3px}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:#8d9aa3}
+
+.assure{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;padding:40px 44px}
+@media(max-width:780px){.assure{grid-template-columns:1fr;gap:20px;padding:32px;text-align:center}.assure .icon-chip{margin:0 auto}.assure>div div[style]{justify-content:center}.assure .btn{justify-self:center}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCE -->
+<div class="announce">New · Maya is now an official Claude connector. <a href="#integrations">Connect your marketing data →</a></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="container nav-in">
+    <a class="brand" href="#top"><span class="mark">M</span> Maya<span style="color:var(--green)">.</span></a>
+    <nav class="nav-links">
+      <a href="#problem">Why Maya</a>
+      <a href="#platform">Platform</a>
+      <a href="#integrations">AI Agents</a>
+      <a href="#analysis">Analysis categories</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="login" href="#">Log in</a>
+      <a class="btn btn-primary btn-sm" href="#demo">Get started</a>
+    </div>
+    <button class="hamb" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="copy">
+      <span class="eyebrow">Maya MCP</span>
+      <h1>Ask why ROAS dropped. <span class="accent">Get the answer in seconds</span> — inside Claude.</h1>
+      <div class="vs lede">
+        <b>Without Maya:</b> you're stitching ten dashboards or pasting CSVs into ChatGPT.<br>
+        <b>With Maya:</b> your AI finally has real marketing data — so you get answers you can trust.
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demo">Get started</a>
+        <a class="btn-plain green link-arrow" href="#platform">See how it works
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="hero-note">
+        <span><svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> 7-day free trial</span>
+        <span><svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Live in 24 hours</span>
+        <span><svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> No SQL required</span>
+      </div>
+    </div>
+
+    <!-- Code-native chat panel -->
+    <div class="chat reveal" aria-label="Example conversation with Maya inside Claude">
+      <div class="chat-bar">
+        <span class="dot" style="background:#ff5f57"></span>
+        <span class="dot" style="background:#febc2e"></span>
+        <span class="dot" style="background:#28c840"></span>
+        <span class="tag"><span class="dot" style="background:var(--green)"></span> Maya · connected to Claude</span>
+      </div>
+      <div class="chat-body">
+        <div class="msg user" style="align-self:flex-end">
+          <div class="who" style="text-align:right">You</div>
+          <div class="bubble">Why did CAC spike last week across paid?</div>
+        </div>
+        <div class="msg ai">
+          <div class="ai-row">
+            <span class="ai-av">M</span>
+            <div style="flex:1">
+              <div class="bubble">
+                Blended CAC rose <b>+18%</b> WoW. The driver is Meta — CPC climbed 25% while
+                email-attributed revenue held flat. Google was stable. Recommendation: cap the two
+                worst-performing Meta ad sets and shift budget to retention flows.
+                <div class="metric-strip">
+                  <div class="metric"><div class="k">Blended CAC</div><div class="v down">$42.10 ▲18%</div></div>
+                  <div class="metric"><div class="k">Meta CPC</div><div class="v down">$1.95 ▲25%</div></div>
+                  <div class="metric"><div class="k">Email rev.</div><div class="v up">$61k ▬0%</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input">Ask Maya about your marketing…
+        <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="logos" style="padding-bottom:8px">
+  <div class="container">
+    <h4>Trusted by category-leading enterprises that scale — from GameTech and fintech to national retail</h4>
+    <div class="logo-row" style="grid-template-columns:repeat(5,1fr)">
+      <span class="lg">Kaizen&nbsp;Gaming</span>
+      <span class="lg">viva<span style="color:var(--green)">.com</span></span>
+      <span class="lg">Kotsovolos</span>
+      <span class="lg">instacar</span>
+      <span class="lg">more<span style="color:var(--green)">.com</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section problem" id="problem">
+  <div class="container">
+    <div class="center maxw">
+      <span class="eyebrow">The status quo</span>
+      <h2>The way you report on marketing today is broken</h2>
+      <p class="lede muted" style="margin-top:14px">Three reasons the weekly numbers still arrive late — and wrong.</p>
+    </div>
+    <div class="cols-3" style="margin-top:48px">
+      <div class="card card-soft reveal">
+        <span class="icon-chip"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        <div class="tag" style="margin-top:18px">No full picture</div>
+        <h3>Too many dashboards</h3>
+        <p>You're staring at ten tools trying to piece together what happened. By the time you spot the issue, it has already cost you budget.</p>
+      </div>
+      <div class="card card-soft reveal">
+        <span class="icon-chip"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div class="tag" style="margin-top:18px">Lost time</div>
+        <h3>Hours lost to exports</h3>
+        <p>You burn afternoons pulling CSVs from Shopify, Meta and GA4 into spreadsheets — or pasting them into ChatGPT and hoping.</p>
+      </div>
+      <div class="card card-soft reveal">
+        <span class="icon-chip"><svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+        <div class="tag" style="margin-top:18px">Wrong answers</div>
+        <h3>AI without context</h3>
+        <p>Without your real data, AI guesses. That means bad calls, wasted spend, and a report your boss doesn't trust.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="section bg-surface" id="integrations">
+  <div class="container">
+    <div class="center maxw">
+      <span class="eyebrow">AI agents</span>
+      <h2>Bring Maya into the tools you already use</h2>
+      <p class="lede muted" style="margin-top:14px">One MCP endpoint connects your live, governed marketing data to every AI and workspace your team works in.</p>
+    </div>
+    <div class="integ" style="margin-top:48px">
+      <div class="card card-soft reveal">
+        <span class="badge"><span class="glyph" style="background:#d97757">C</span> Maya in Claude</span>
+        <p>Maya is an official Claude connector. Claude reasons the longest and goes deepest, so it's built for your hardest questions. Connect once and ask the business anything in plain English.</p>
+        <a class="link-arrow green" href="#demo">Connect Maya to Claude <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="card card-soft reveal">
+        <span class="badge"><span class="glyph" style="background:#10a37f">G</span> Maya in ChatGPT</span>
+        <p>Maya wires into all your live marketing data the moment you add it. Ask anything in plain English — no SQL, no dashboard hunt — with every answer grounded in attributed numbers you can trust.</p>
+        <a class="link-arrow green" href="#demo">Connect Maya to ChatGPT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="card card-soft reveal">
+        <span class="badge"><span class="glyph" style="background:var(--green)">∞</span> And every other agent</span>
+        <p>Any MCP-compatible tool plugs into Maya and inherits the same governed data and trusted metric definitions. Maya is the data layer for every AI you run.</p>
+        <a class="link-arrow green" href="#demo">Explore Maya MCP <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEMANTIC LAYER (green band) -->
+<section class="section bg-green" id="platform">
+  <div class="container split rev">
+    <div class="copy">
+      <span class="eyebrow" style="color:#fff;opacity:.85">The "why", not just the "what"</span>
+      <h2>You already know the <em>what</em>. Maya gets you to the <em>why</em>.</h2>
+      <p class="lede" style="color:rgba(255,255,255,.92);margin-top:14px">Dashboards tell you what happened. Maya MCP shows you why — and what to do next — because MCP gives AI structured access to Maya's semantic layer:</p>
+      <ul class="checklist" style="margin-top:20px">
+        <li style="color:#fff"><span class="tick" style="background:rgba(255,255,255,.18)"><svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M20 6 9 17l-5-5"/></svg></span> Shopify, Meta, Google &amp; 45+ sources — cleaned, mapped, blended</li>
+        <li style="color:#fff"><span class="tick" style="background:rgba(255,255,255,.18)"><svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M20 6 9 17l-5-5"/></svg></span> Metrics like CAC, ROAS and LTV defined consistently</li>
+        <li style="color:#fff"><span class="tick" style="background:rgba(255,255,255,.18)"><svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M20 6 9 17l-5-5"/></svg></span> Correlations and causes surfaced in real time</li>
+      </ul>
+      <p style="color:#fff;font-weight:600;margin-top:22px">With MCP, AI isn't guessing — it's reasoning.</p>
+      <a class="btn btn-on-green" style="margin-top:24px" href="#demo">Get started</a>
+    </div>
+    <div class="card" style="border:none;padding:30px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="border:1px dashed var(--border-strong);border-radius:10px;padding:14px 16px;background:var(--surface)">
+          <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Raw sources</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">Shopify</span><span class="pill">Meta</span><span class="pill">Google</span><span class="pill">Klaviyo</span><span class="pill">GA4</span></div>
+        </div>
+        <div class="center" style="color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px;margin:0 auto"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+        <div style="border:2px solid var(--green);border-radius:10px;padding:14px 16px;background:var(--green-tint)">
+          <div style="font-size:12px;color:var(--green-700);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;font-weight:700">Maya semantic layer</div>
+          <div style="color:var(--heading);font-size:14px">Governed metrics · one definition of CAC, ROAS, LTV</div>
+        </div>
+        <div class="center" style="color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px;margin:0 auto"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+        <div style="border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--heading)">
+          <div style="font-size:12px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Any AI</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill" style="background:transparent;border-color:rgba(255,255,255,.3);color:#fff">Claude</span><span class="pill" style="background:transparent;border-color:rgba(255,255,255,.3);color:#fff">ChatGPT</span><span class="pill" style="background:transparent;border-color:rgba(255,255,255,.3);color:#fff">Slack</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="container">
+    <div class="center maxw"><span class="eyebrow">Features</span><h2>Everything reporting should have been</h2></div>
+    <div class="feat" style="margin-top:48px">
+      <div class="card card-soft reveal feat">
+        <span class="icon-chip"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+        <div><h3>All your data, unified</h3><p>45+ sources — Shopify, Meta, Google, Klaviyo, GA4 — in one place. Always fresh, always reliable.</p></div>
+      </div>
+      <div class="card card-soft reveal feat">
+        <span class="icon-chip"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>
+        <div><h3>A semantic layer = real understanding</h3><p>Data is cleaned, mapped and blended across sources, so AI knows exactly what blended CAC or ROAS means.</p></div>
+      </div>
+      <div class="card card-soft reveal feat">
+        <span class="icon-chip"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7z"/><path d="M12 12v9M4 7l8 5 8-5"/></svg></span>
+        <div><h3>Works with your AI</h3><p>Install Maya MCP on Claude or ChatGPT — or your own models that support the MCP protocol.</p></div>
+      </div>
+      <div class="card card-soft reveal feat">
+        <span class="icon-chip"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></span>
+        <div><h3>From insight to action</h3><p>Use Maya MCP inside n8n or agent workflows to fire alerts and react to data changes in real time.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY / SCALE REASSURANCE -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="card card-soft assure">
+      <span class="icon-chip" style="width:60px;height:60px"><svg class="icon" style="width:30px;height:30px" viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <div>
+        <h3 style="font-size:24px;margin-bottom:8px">From your first Shopify store to a global enterprise — same platform, same security</h3>
+        <p style="font-size:15.5px;margin:0">Plug in your shop and rest easy: Maya is held to the very compliance and data-governance standards our largest enterprise customers demand. The protection trusted by Kaizen Gaming and Viva.com is the exact protection on your store.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+          <span class="pill"><svg class="icon" style="width:15px;height:15px" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Enterprise-grade security</span>
+          <span class="pill"><svg class="icon" style="width:15px;height:15px" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Compliance-tested at scale</span>
+          <span class="pill"><svg class="icon" style="width:15px;height:15px" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Your data stays governed</span>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="#demo" style="white-space:nowrap">Connect my store</a>
+    </div>
+  </div>
+</section>
+
+<!-- REPORTS (split) -->
+<section class="section bg-surface">
+  <div class="container split">
+    <div class="copy">
+      <span class="eyebrow">Client-ready reporting</span>
+      <h2>Reports that speak your audience's language</h2>
+      <p class="lede" style="margin-top:14px">Stop wasting hours formatting decks for clients or your boss. Every report is generated from real data — then customized in one click.</p>
+      <ul class="checklist">
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Add client logos and brand colors</li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Rename metrics so they make sense to your team</li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span> Adjust tone and format for any audience</li>
+      </ul>
+      <p style="margin-top:18px;color:var(--heading);font-weight:600">Reports that land instantly — not after hours of editing.</p>
+    </div>
+    <div class="report reveal">
+      <div class="head"><span class="logo">M</span><div class="t"><b>Weekly Performance · Acme DTC</b><span>Generated by Maya · Jun 9–15</span></div></div>
+      <div class="grid2">
+        <div class="cell"><div class="k">Revenue</div><div class="v">$248k <small class="up">▲12%</small></div></div>
+        <div class="cell"><div class="k">Blended ROAS</div><div class="v">3.4× <small class="up">▲0.3</small></div></div>
+        <div class="cell"><div class="k">Blended CAC</div><div class="v">$38 <small class="down">▲6%</small></div></div>
+        <div class="cell"><div class="k">New customers</div><div class="v">1,920 <small class="up">▲9%</small></div></div>
+      </div>
+      <div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i class="hl" style="height:90%"></i><i style="height:62%"></i><i style="height:78%"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYSIS CATEGORIES -->
+<section class="section" id="analysis">
+  <div class="container">
+    <div class="center maxw"><span class="eyebrow">Analysis categories</span><h2>Ready-made analyses, not blank prompts</h2><p class="lede muted" style="margin-top:14px">Each category is crafted by performance marketing experts with 20+ years of experience — so you start from a proven line of questioning, not an empty chat box.</p></div>
+    <div class="prompts" style="margin-top:44px">
+      <div class="prompt reveal"><span class="ic"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16v4H4zM4 12h10M4 17h7"/></svg></span><h4>Executive summary</h4><p>Surface trends and action items to kick off the week.</p><div class="by">Crafted by Maya experts</div></div>
+      <div class="prompt reveal"><span class="ic"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span><h4>Profitability deep-dive</h4><p>Margin and contribution analysis across channels.</p><div class="by">Crafted by Maya experts</div></div>
+      <div class="prompt reveal"><span class="ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><h4>CVR optimizer</h4><p>Multi-layered analysis of conversion-rate drivers.</p><div class="by">Crafted by Maya experts</div></div>
+      <div class="prompt reveal"><span class="ic"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m4 8 8 5 8-5"/></svg></span><h4>Email revenue maximizer</h4><p>Finds segmentation and send-timing opportunities.</p><div class="by">Crafted by Maya experts</div></div>
+      <div class="prompt reveal"><span class="ic"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h4>Creative coach</h4><p>Advises on Meta ad creative strategy from results.</p><div class="by">Crafted by Maya experts</div></div>
+      <div class="prompt reveal"><span class="ic"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span><h4>Media-buying health check</h4><p>Evaluates the last 7 days and finds opportunities.</p><div class="by">Crafted by Maya experts</div></div>
+      <div class="prompt reveal"><span class="ic"><svg class="icon" viewBox="0 0 24 24"><path d="M20 7 12 3 4 7l8 4 8-4Z"/><path d="M4 7v10l8 4 8-4V7"/></svg></span><h4>Inventory &amp; spend planner</h4><p>Smarter forecasting, pacing and cash-flow calls.</p><div class="by">Crafted by Maya experts</div></div>
+      <div class="prompt reveal"><span class="ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h4>Retention monitor</h4><p>Tracks cohort LTV and churn signals weekly.</p><div class="by">Crafted by Maya experts</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section bg-surface">
+  <div class="container">
+    <div class="center maxw"><span class="eyebrow">Testimonials</span><h2>Marketers aren't going back to dashboards</h2></div>
+    <!-- PLACEHOLDER QUOTES — replace lorem ipsum + names with real, approved testimonials before launch -->
+    <div class="quotes" style="margin-top:44px">
+      <div class="quote reveal"><div class="stars">★★★★★</div><blockquote>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas vitae purus at risus dapibus tincidunt in eu velit."</blockquote><div class="who"><span class="av">—</span><div><b>Full Name</b><span>Role · Company</span></div></div></div>
+      <div class="quote reveal"><div class="stars">★★★★★</div><blockquote>"Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco."</blockquote><div class="who"><span class="av">—</span><div><b>Full Name</b><span>Role · Company</span></div></div></div>
+      <div class="quote reveal"><div class="stars">★★★★★</div><blockquote>"Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint."</blockquote><div class="who"><span class="av">—</span><div><b>Full Name</b><span>Role · Company</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="center maxw"><span class="eyebrow">FAQ</span><h2>Got questions? We've got answers</h2></div>
+    <div class="faq" style="margin-top:36px">
+      <details open><summary>How different is it from attaching spreadsheets to ChatGPT? <span class="pm">+</span></summary><p>Wildly different. A spreadsheet is a frozen snapshot — it's already stale the moment you export it, it has no idea how Meta spend relates to Shopify revenue, and ChatGPT will happily sum a column that doesn't reconcile with your real numbers. Maya connects your <b>live, governed</b> data through a semantic layer: the model knows exactly what "blended ROAS" means, confirms the date range before it answers, blends 45+ sources automatically, and every figure traces back to source. It's the difference between handing AI a photocopy of last month's data and giving it the keys to your actual warehouse.</p></details>
+      <details><summary>Does Maya actually understand metrics like blended CAC and LTV — or is it guessing? <span class="pm">+</span></summary><p>It understands them. Your metrics are defined once in Maya's semantic layer, so blended CAC, ROAS and LTV mean the same thing in every answer, across every channel — no matter who's asking or which AI is connected. The AI reasons over those definitions instead of reinventing the math each time.</p></details>
+      <details><summary>What can I connect, and how long until it's useful? <span class="pm">+</span></summary><p>Meta, Google, GA4, Shopify, Klaviyo, TikTok and 45+ more — one click each, same for Claude and ChatGPT. You're live within 24 hours, and we preload a year of history so day one gives you full trends, not an empty chart.</p></details>
+      <details><summary>How do I know the AI isn't hallucinating my numbers? <span class="pm">+</span></summary><p>Because it never sees raw guesses to begin with. Maya makes the AI confirm metrics, filters and date ranges before analysis — you watch it validate the context live in the chat — and every number it returns is attributed and reconciles back to source data.</p></details>
+      <details><summary>Do I need to be an analyst or know SQL? <span class="pm">+</span></summary><p>No. Maya is built for marketers, not the data team. You ask in plain English; the semantic layer and MCP handle the joins, definitions and queries underneath.</p></details>
+      <details><summary>We have our own metric definitions and naming. Will Maya respect them? <span class="pm">+</span></summary><p>Yes. Metrics and naming are configurable, and a custom data layer captures business logic that's unique to you. Maya also learns from your team's feedback over time.</p></details>
+      <details><summary>I run a Shopify store — is this overkill, and is my data safe? <span class="pm">+</span></summary><p>Not at all. Maya works the same whether you're one Shopify store or a global enterprise — you get the identical platform and the identical security. So you can connect your shop with total peace of mind: Maya is held to the same compliance and data-governance bar that our largest enterprise customers put it through. Your data stays governed in your own environment, and the AI only ever receives the specific data needed to answer the question in front of you — nothing more.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section bg-green final" id="demo">
+  <div class="container maxw">
+    <h2>Your AI finally knows your marketing</h2>
+    <p>Start free in minutes — no credit card, live in 24 hours.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-on-green" href="#">Get started free</a>
+      <a class="btn" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)" href="#">Talk to sales</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="brand"><span class="mark">M</span> Maya<span style="color:var(--green)">.</span></div>
+        <p style="max-width:30ch;color:#8d9aa3">All-in-one marketing intelligence your AI can actually use.</p>
+      </div>
+      <div><h5>Platform</h5><ul><li><a href="#platform">Connectors</a></li><li><a href="#platform">Semantic layer</a></li><li><a href="#integrations">Maya MCP</a></li><li><a href="#analysis">Analysis categories</a></li></ul></div>
+      <div><h5>Solutions</h5><ul><li><a href="#">Ecommerce &amp; DTC</a></li><li><a href="#">Agencies</a></li><li><a href="#">Enterprise</a></li><li><a href="#">Consolidate reporting</a></li></ul></div>
+      <div><h5>Resources</h5><ul><li><a href="#">Blog</a></li><li><a href="#">Case studies</a></li><li><a href="#">Help center</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#demo">Get started</a></li><li><a href="#">Pricing</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Maya Insights. All rights reserved.</span>
+      <span style="display:flex;gap:18px"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
